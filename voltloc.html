@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voltloc Tracking Systems</title>
+<meta name="claude:search" content="Landing page for Voltloc Tracking Systems, a GPS, battery monitoring and door security tracker for boats, vans, caravans, trailers and golf carts. Shows an example battery gauge, a feature list, how it fits, and an early access contact button. Similar to a vehicle tracker or battery monitor product page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#edf1f2;--surface:#ffffff;--ink:#0c2530;--muted:#4d6670;--line:#d3dde0;
+  --amber:#c46f00;--amber-fill:#f2a31b;--amber-ink:#1d1300;--teal:#0f6b7a;--deep:#0c2f3a;--deep-ink:#eaf3f5;
+  --head:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#08171d;--surface:#0f2733;--ink:#e8f0f2;--muted:#9db3bb;--line:#1f3a47;
+    --amber:#ffb02e;--amber-fill:#ffb02e;--amber-ink:#1d1300;--teal:#59c6d8;--deep:#0a2029;--deep-ink:#eaf3f5;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08171d;--surface:#0f2733;--ink:#e8f0f2;--muted:#9db3bb;--line:#1f3a47;
+  --amber:#ffb02e;--amber-fill:#ffb02e;--amber-ink:#1d1300;--teal:#59c6d8;--deep:#0a2029;--deep-ink:#eaf3f5;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0;letter-spacing:-.005em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.logo{font:700 26px/1 var(--head);text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.logo b{color:var(--amber)}
+.logo small{font:500 15px var(--body);color:var(--muted)}
+.btn{display:inline-block;background:var(--amber-fill);color:var(--amber-ink);font:600 17px/1 var(--body);padding:15px 24px;border-radius:999px;text-decoration:none;border:0}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:56px 0 80px}
+.hero h1{font-size:clamp(40px,6.4vw,68px);font-weight:700}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:34em;margin:22px 0 30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.status{margin-top:22px;font-size:15px;color:var(--muted)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 22px 8px}
+.panel svg{display:block;width:100%;height:auto}
+.g-track{fill:none;stroke:var(--line);stroke-width:16;stroke-linecap:round}
+.g-fill{fill:none;stroke:var(--amber-fill);stroke-width:16;stroke-linecap:round}
+.g-tick{fill:var(--muted);font:500 14px var(--body)}
+.g-num{fill:var(--ink);font:700 46px var(--head)}
+.g-unit{fill:var(--muted);font:500 16px var(--body)}
+.needle{stroke:var(--ink);stroke-width:4;stroke-linecap:round;transform-origin:160px 150px;transform:rotate(3.6deg);animation:sweep 1.5s cubic-bezier(.2,.8,.2,1) both}
+.hub{fill:var(--ink)}
+@keyframes sweep{from{transform:rotate(-90deg)}to{transform:rotate(3.6deg)}}
+@media (prefers-reduced-motion:reduce){.needle{animation:none}}
+.readouts{list-style:none;margin:6px 0 0;padding:0}
+.readouts li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:16px}
+.readouts span:first-child{color:var(--muted)}
+.readouts b{font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--teal);margin-right:8px}
+.note{font-size:13px;color:var(--muted);padding:2px 0 14px;margin:0}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(30px,4.4vw,44px);font-weight:700;margin-bottom:34px;max-width:16em}
+.rows{display:grid;gap:30px 48px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.row{border-left:5px solid var(--c);padding-left:20px}
+.row h3{font-size:25px;font-weight:600;margin-bottom:8px}
+.row p{margin:0;color:var(--muted)}
+.power{--c:var(--amber-fill)}.loc{--c:var(--teal)}.sec{--c:var(--ink)}.fit{--c:var(--line)}
+
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:0;max-width:640px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:6px 16px;padding:20px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps li::before{content:counter(s);font:700 38px/1 var(--head);color:var(--amber)}
+.steps h3{font-size:24px;font-weight:600}
+.steps p{margin:4px 0 0;color:var(--muted);grid-column:2}
+.who{font-size:21px;max-width:30em;margin:0}
+
+.cta{background:var(--deep);color:var(--deep-ink);border-radius:26px;padding:48px 34px;margin:72px 0 56px}
+.cta h2{margin-bottom:14px}
+.cta p{margin:0 0 26px;max-width:32em;color:#b9d0d6}
+footer{padding:0 0 44px;color:var(--muted);font-size:15px}
+
+header,.band{--ink:#eaf3f5;--muted:#9fb5bd;--line:#1c3946;--surface:#0e2833;--amber:#ffb02e;--amber-fill:#ffb02e;--teal:#5cc8da;color:var(--ink);background:#06141a}
+.band{background:radial-gradient(900px 480px at 85% 35%,rgba(92,200,218,.15),transparent 60%),radial-gradient(600px 420px at 8% 100%,rgba(255,176,46,.08),transparent 60%),#06141a}
+.logo{font-size:24px;letter-spacing:.01em}
+.btn{border-radius:10px;padding:15px 26px}
+.btn.ghost{box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--teal)}
+.hero{padding:76px 0 100px}
+.hero h1{font-size:clamp(42px,6.6vw,72px);font-weight:600;letter-spacing:-.02em;line-height:1.02}
+.hero p.lead{font-size:19px;line-height:1.55}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.11);border-radius:18px;box-shadow:0 36px 80px -32px rgba(0,0,0,.75)}
+.readouts li{border-top:1px solid rgba(255,255,255,.1)}
+section{padding:92px 0}
+section h2{font-weight:600;letter-spacing:-.015em}
+.row{border-left:0;padding:22px 0 0;border-top:1px solid var(--line);position:relative}
+.row::before{content:"";position:absolute;top:-1px;left:0;width:44px;height:3px;background:var(--c)}
+.fit{--c:var(--muted)}
+.steps li::before{color:var(--teal)}
+.cta{background:radial-gradient(700px 380px at 90% 0%,rgba(92,200,218,.16),transparent 60%),#06141a;border:1px solid #1c3946;border-radius:20px;color:#eaf3f5}
+.cta .btn{background:#ffb02e}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:34px;padding:30px 0 56px}
+  section{padding:56px 0}
+  .cta{padding:36px 24px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Voltloc Tracking Systems"><span>Volt<b>loc</b></span><small>Tracking Systems</small></a>
+    <a class="btn ghost" href="#contact">Get early access</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Your battery, location and door on one screen.</h1>
+      <p class="lead">Voltloc fits to boats, vans, caravans and trailers. It tracks GPS position, reads battery voltage and current, and sends an alert when a door opens.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Join the early access list</a>
+        <a class="btn ghost" href="#how">See how it fits</a>
+      </div>
+      <p class="status">Currently in development.</p>
+    </div>
+
+    <div class="panel" aria-label="Example Voltloc dashboard">
+      <svg viewBox="0 0 320 190" role="img" aria-label="Battery gauge reading 12.6 volts">
+        <path class="g-track" d="M50 150 A110 110 0 0 1 270 150"/>
+        <path class="g-fill" d="M50 150 A110 110 0 0 1 166.9 40.2"/>
+        <text class="g-tick" x="50" y="178" text-anchor="middle">10 V</text>
+        <text class="g-tick" x="270" y="178" text-anchor="middle">15 V</text>
+        <line class="needle" x1="160" y1="150" x2="160" y2="66"/>
+        <circle class="hub" cx="160" cy="150" r="8"/>
+        <text class="g-num" x="160" y="120" text-anchor="middle">12.6</text>
+        <text class="g-unit" x="160" y="140" text-anchor="middle">volts</text>
+      </svg>
+      <ul class="readouts">
+        <li><span>Location</span><b>Parked</b></li>
+        <li><span>Door</span><b><i class="dot"></i>Closed</b></li>
+        <li><span>Load</span><b>3.2 A</b></li>
+      </ul>
+      <p class="note">Example dashboard with illustrative readings.</p>
+    </div>
+  </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Three jobs, one small box.</h2>
+      <div class="rows">
+        <div class="row power">
+          <h3>Battery</h3>
+          <p>Reads voltage, and with a shunt fitted, current draw. Spot a flat battery before it leaves you stranded.</p>
+        </div>
+        <div class="row loc">
+          <h3>Location</h3>
+          <p>GPS position sent over 4G, so you can see where it is from anywhere with a mobile signal.</p>
+        </div>
+        <div class="row sec">
+          <h3>Door alerts</h3>
+          <p>A wired door sensor sends an alert the moment a door opens.</p>
+        </div>
+        <div class="row fit">
+          <h3>Simple to fit</h3>
+          <p>One fused power feed and one shunt on the battery negative. No cutting into the vehicle’s own wiring.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Fitted in three steps.</h2>
+      <ol class="steps">
+        <li><h3>Fit the shunt</h3><p>Bolt it to the battery negative post and move the other negative cables onto it.</p></li>
+        <li><h3>Connect the tracker</h3><p>Run the fused power feed and the door sensor cable to the Voltloc box.</p></li>
+        <li><h3>Check in</h3><p>See battery, location and door status from one dashboard.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="who">
+    <div class="wrap">
+      <h2>Made for things that sit out of sight.</h2>
+      <p class="who">Boat hire, caravan and RV rental, golf carts, trailers and work vans, plus private owners who want to keep an eye on one vehicle.</p>
+    </div>
+  </section>
+
+  <div class="wrap" id="contact">
+    <div class="cta">
+      <h2>Want one for your van or your fleet?</h2>
+      <p>Tell us what you’re tracking and we’ll be in touch when early access opens.</p>
+      <a class="btn" href="mailto:hello@voltloc.com.au?subject=Voltloc%20early%20access">Email us for early access</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Voltloc Tracking Systems</div>
+</footer>
+</body>
+</html>
